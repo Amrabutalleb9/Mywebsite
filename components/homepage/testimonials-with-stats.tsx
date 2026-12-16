@@ -38,7 +38,7 @@ interface Stat {
 }
 
 function AnimatedCounter({ end, suffix, start, delay = 0, duration = 1800 }: { end: number; suffix: string; start: boolean; delay?: number; duration?: number }) {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(end) // final value in the server HTML, so text readers never see "80" or "60"
   const reduced = useReducedMotion()
 
   useEffect(() => {
